@@ -67,12 +67,12 @@ private:
 public:
     string hash(string text) {
 
-        // Converting and storing the input text to 8 bit binary
+        // Converting and storing each character of the input text to 8 bit binary
         string strNum = text8BitBin(text);
-        // Adding '1' before appending 448 bits of zeroes
+        // Adding '1' before appending it with zeroes until mod512 = 448
         string appStrNum = strNum + '1';
 
-        // Appending 448 bits of zeroes
+        // Appending zeroes until mod512 = 448
         string converted = bit448Appender(appStrNum);
 
         // Converting the initial 8 bit data into 64 bit
@@ -165,3 +165,7 @@ int main() {
     cin >> hash;
     cout << "Hash Value > " << Sha1.hash(hash) << endl;
 }
+
+// Chances of Collision is 1 in 649,528,307,311,683,839,151,960,207,360,000
+// i.e., Six Hundred Forty Nine Nonillion, Five Hundred Twenty Eight Octillion, Three Hundred Seven Septillion, Three Hundred Eleven Sextillion, Six Hundred Eighty Three Quintillion, Eight Hundred Thirty Nine Quadrillion, One Hundred Fifty One Trillion, Nine Hundred Sixty Billion, Two Hundred Seven Million, Three Hundred Sixty Thousand
+// i.e., 10^32
